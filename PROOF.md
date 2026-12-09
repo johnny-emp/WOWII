@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161, 162, 178, 179 and 426
+# Written on the Wall II: Conjectures 161, 162, 178, 179, 423 and 426
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
-google-deepmind/formal-conjectures. All five proofs are short. These conjectures look open
+google-deepmind/formal-conjectures. All six proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -58,11 +58,21 @@ This holds for every graph and every vertex set `M`.
   `N(M) ∖ I`, and `m` dominates `u`.
 - So `γ(G[N(M)]) ≤ n - |I| ≤ n - i`.
 
+## #423: `i(G) ≤ |E(G[M])| + α(G[N[A]]) · α(G[V−A])` for connected G
+Here `M` is the set of maximum-degree vertices and `A` the set of minimum-degree vertices.
+Write `a = α(G[N[A]])` and `b = α(G[V−A])`.
+- If `G` is regular, then `M = V` and `i ≤ n−1 ≤ |E|`.
+- If `a, b ≥ 2`, any maximal independent set has `|I| ≤ a + b ≤ ab`.
+- Otherwise take `w ∈ N(A)∖A` and a maximal independent set `I ∋ w`.
+  - If `a = 1`, `N[A]` is a clique, so `I ⊆ V−A` and `|I| ≤ b`.
+  - If `b = 1`, `V−A` is a clique, so `I ⊆ N[A]` and `|I| ≤ a`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
 - `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
 - `SimpleGraph.conjecture178` is in `WOWII161/Conj178.lean`.
+- `SimpleGraph.conjecture423` is in `WOWII161/Conj423.lean`.
 - `SimpleGraph.conjecture426` is in `WOWII161/Conj426.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
