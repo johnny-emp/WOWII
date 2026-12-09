@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161 and 162
+# Written on the Wall II: Conjectures 161, 162 and 179
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
-(archived copy dated 2026-07-26, page "last update 7/23/26"). Neither is in
-google-deepmind/formal-conjectures. Both proofs are short. These conjectures look open
+(archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
+google-deepmind/formal-conjectures. All three proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -31,10 +31,19 @@ so the right side is `|S|`, where `S` is the set of simplicial vertices.
   adjacent. So `G'` is connected.
 - In any spanning tree of `G'`, every `s ∈ S` has degree 1. So `|S| ≤ L_s(G)`.
 
+## #179: `L_s(G) + b(G) ≥ Δ(G) + γ(G) + max_v λ(v)` for connected G, n ≥ 2
+- `L_s ≥ Δ`: take a spanning tree that contains the star at a vertex of maximum degree.
+- Fix `v` with `λ(v)` maximum. Let `I ⊆ N(v)` be independent with `|I| = λ(v)`, and let `J`
+  be a largest independent subset of `R = V ∖ N[v]`.
+- `I ∪ {v} ∪ J` is bipartite with parts `I` and `{v} ∪ J`, so `b ≥ λ(v) + 1 + |J|`.
+- `{v} ∪ J` dominates `G`, because `J` is maximal independent in `R`. So `γ ≤ 1 + |J|`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
 - `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
+- `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
+  are copied from formal-conjectures.
 - `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. There is no
   `sorry` and no `native_decide`.
 
