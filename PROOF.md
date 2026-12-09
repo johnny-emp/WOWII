@@ -1,4 +1,4 @@
-# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426, 446, 448a and 449
+# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426, 444, 446, 448a and 449
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
@@ -102,6 +102,21 @@ This holds for every graph.
 - Each `x ∈ X` has at least 2 neighbours in `Y ∪ W`. The `X`–`Y` edges lie in `G[H₃]`,
   and there are at most `2|W|` `X`–`W` edges.
 - So `|X| ≤ |W| + ⌊e/2⌋`, and `|D| ≤ |V∖H₃| + ⌊e/2⌋ = |V∖H₃| + ⌈(e−1)/2⌉`.
+
+## #444 is false: `α₂(G) ≤ n − ⌊dd(K₄(v))/2⌋` fails
+
+Take vertices `0, …, 10`.
+- `0, 1, 2, 3` form a `K₄`.
+- The pair `4–5` is joined as follows: 4 to 1, 2, 3, and 5 to 2, 3.
+- The pair `6–7`: 6 to 0, 1, 2, 3, and 7 to 1, 3.
+- The pair `8–9`: 8 to 0, 1, 2, 3, and 9 to 0, 2, 3.
+- Vertex 10 is joined to 0 and 3.
+
+The graph is connected. The numbers of `K₄`s at vertices `0, …, 10` are
+`10, 9, 12, 13, 2, 1, 5, 1, 7, 4, 0`, so `dd(K₄(v)) = 10` and the bound is `11 − 5 = 6`. The
+set `{4, …, 10}` induces the three edges `4–5`, `6–7`, `8–9` and the isolated vertex 10, so it
+is 2-independent and `α₂(G) ≥ 7`. (In fact `α₂(G) = 7`.) The Lean proof checks the `K₄`
+counts by `decide +kernel`.
 
 ## #256 is false: `γ_t(G) ≥ 2|N(A)| / max_e |N(e)|` fails
 Counterexample on 15 vertices. Start from a path `h₁ – c – h₂`. Give each `hᵢ` six more

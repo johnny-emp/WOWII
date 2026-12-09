@@ -1,7 +1,7 @@
 # Written on the Wall II: Lean 4 proofs
 
 This repo has machine-checked proofs of nine conjectures from Ermelinda DeLaViña's
-*Written on the Wall II* (WOWII). It also has a counterexample to a tenth.
+*Written on the Wall II* (WOWII). It also has counterexamples to two more.
 
 Sources:
 - Current list: <https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>
@@ -31,6 +31,7 @@ There is no `sorry` and no `native_decide`. Paper proofs are in [PROOF.md](PROOF
 | 256 | Connected `G`: `γ_t ≥ 2|N(A)| / max{|N(e)| : e ∈ E}`, where A is the set of min-degree vertices | `SimpleGraph.conjecture256_false` | **Disproved** (15-vertex counterexample) | counterexample (credited to others; 14-vertex minimum) |
 | 423 | Connected, n > 3: `i(G) ≤ |E(G[M])| + α(G[N[A]]) · α(G[V−A])` | `SimpleGraph.conjecture423` | Proved (n ≥ 2) | proven (credited to others) |
 | 426 | Connected, n > 3: `i(G) ≤ n − γ(G[N(M)])` | `SimpleGraph.conjecture426` | Proved (every graph, any `M`) | open, pending review (another proof submitted Nov 2026) |
+| 444 | Connected, n > 3: `α₂(G) ≤ n − ⌊dd(K₄(v))/2⌋`, where dd(K₄(v)) is the number of distinct values of the number of K₄s at a vertex | `SimpleGraph.conjecture444_false` | **Disproved** (11-vertex counterexample) | open |
 | 446 | Connected, n > 3: `α₂(G) ≤ pN(A) + |V∖S|` | `SimpleGraph.conjecture446` | Proved (n ≥ 2) | open |
 | 448a | Connected, n > 3: `α₂(G) ≤ |H| + |E(G[V∖H])| + p(G)`, where H is the set of vertices of degree > n/2 and p is the path covering number | `SimpleGraph.conjecture448a` | Proved (every graph) | open |
 | 449 | Connected, n > 3: `α₂(G) ≤ |V∖H₃| + ⌈(|E(G[H₃])|−1)/2⌉` | `SimpleGraph.conjecture449` | Proved (every graph) | open |
@@ -51,15 +52,15 @@ the glossary. Where a theorem says "every graph" or a smaller `n`, it drops a hy
 from the page, so it proves more than the page asks for.
 
 
-## Palomar packaging (#446, #448a and #449)
+## Palomar packaging (#444, #446, #448a and #449)
 
 The repository follows the layout of the [Palomar registry](https://palomar-registry.org/)
 for the two results that are still open on the current WOWII list:
-- [Challenge.lean](Challenge.lean) states Conjectures 446, 448a and 449 as listed (connected,
+- [Challenge.lean](Challenge.lean) states Conjectures 446, 448a and 449 as listed, and the negation of 444 (connected,
   n > 3), and in the stronger forms proved here. It imports only Mathlib and defines every
   invariant it uses.
 - [Solution.lean](Solution.lean) repeats those definitions word for word and proves the
-  six theorems from the development in `WOWII161/`.
+  seven theorems from the development in `WOWII161/`.
 - [comparator.json](comparator.json) names the compared theorems. Only `propext`,
   `Quot.sound` and `Classical.choice` are permitted.
 - [formalization.yaml](formalization.yaml) records sources, authorship, AI use and scope.

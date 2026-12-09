@@ -5,10 +5,10 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Written on the Wall II, Conjectures 446, 448a and 449
+# Written on the Wall II, Conjectures 444, 446, 448a and 449
 
-Two conjectures of Graffiti.pc from Ermelinda DeLaViña's list *Written on the Wall II*
-(<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>), both listed as
+Conjectures of Graffiti.pc from Ermelinda DeLaViña's list *Written on the Wall II*
+(<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>), all listed as
 open since January 2012:
 
 * **Conjecture 446.** Let `G` be a connected graph on `n > 3` vertices. Then
@@ -25,7 +25,11 @@ Here `α₂(G)` is the 2-independence number (the largest vertex set inducing a 
 maximum degree at most 1) and `pN(X)` is the number of vertices with exactly one neighbour
 in `X`. Graphs are finite and simple.
 
-Each conjecture is stated exactly as listed, and then in the stronger form that is proved:
+Conjecture 444 (Jan 2012) says that a connected graph on `n > 3` vertices satisfies
+`α₂(G) ≤ n − ⌊dd(K₄(v))/2⌋`, where `dd(K₄(v))` is the number of distinct values among the
+numbers of `K₄` subgraphs at each vertex. It is false; `conjecture444_false` records this.
+
+Each other conjecture is stated exactly as listed, and then in the stronger form that is proved:
 #446 for every connected graph on at least two vertices, and #448a and #449 for every finite
 graph.
 -/
@@ -82,6 +86,14 @@ to cover the vertices (copied from google-deepmind/formal-conjectures). -/
 noncomputable def pathCoverNumber (G : SimpleGraph V) : ℕ :=
   sInf { k | ∃ P : Finset (Finset V), P.card = k ∧ IsPathCover G P }
 
+/-- `K₄(v)`: the number of `K₄` subgraphs (4-cliques) of `G` containing `v`. -/
+def k4Count (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℕ :=
+  #((G.cliqueFinset 4).filter (v ∈ ·))
+
+/-- `dd(K₄(v))`: the number of distinct values of `K₄(v)` over the vertices of `G`. -/
+def k4DistinctCount (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=
+  #(univ.image (k4Count G))
+
 /-- **WOWII Conjecture 446**, as stated: for a connected graph on `n > 3` vertices,
 `α₂(G) ≤ pN(A) + |V ∖ S|`. -/
 theorem conjecture446 (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected)
@@ -123,6 +135,15 @@ hypothesis. -/
 theorem conjecture449_general (G : SimpleGraph V) [DecidableRel G.Adj] :
     (twoIndepNum G : ℤ) ≤ #(univ \ degreeAtLeastThree G) +
       ⌈((inducedEdgeCard G (degreeAtLeastThree G) : ℚ) - 1) / 2⌉ := by
+  sorry
+
+/-- **WOWII Conjecture 444 is false.** The claimed bound
+`α₂(G) ≤ n − ⌊dd(K₄(v))/2⌋` for connected graphs on `n > 3` vertices fails (on an 11-vertex
+graph). -/
+theorem conjecture444_false :
+    ¬ ∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W) [DecidableRel H.Adj],
+      H.Connected → 3 < Fintype.card W →
+        (twoIndepNum H : ℤ) ≤ (Fintype.card W : ℤ) - (k4DistinctCount H / 2 : ℕ) := by
   sorry
 
 end WOWII

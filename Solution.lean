@@ -5,12 +5,13 @@ public import WOWII161
 @[expose] public section
 
 /-!
-# Proofs of WOWII Conjectures 446, 448a and 449
+# Proofs of WOWII Conjectures 446, 448a and 449, and a disproof of 444
 
 The definitions below are copied word for word from `Challenge.lean`. Each one unfolds to
 the matching definition in the `WOWII161` development (`supportVerts` after a short
 `ext`), and the theorems are then the results `SimpleGraph.conjecture446`,
-`SimpleGraph.conjecture448a` and `SimpleGraph.conjecture449` proved there.
+`SimpleGraph.conjecture448a`, `SimpleGraph.conjecture449` and
+`SimpleGraph.conjecture444_false` proved there.
 -/
 
 namespace WOWII
@@ -64,6 +65,14 @@ def IsPathCover (G : SimpleGraph V) (P : Finset (Finset V)) : Prop :=
 to cover the vertices (copied from google-deepmind/formal-conjectures). -/
 noncomputable def pathCoverNumber (G : SimpleGraph V) : ℕ :=
   sInf { k | ∃ P : Finset (Finset V), P.card = k ∧ IsPathCover G P }
+
+/-- `K₄(v)`: the number of `K₄` subgraphs (4-cliques) of `G` containing `v`. -/
+def k4Count (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) : ℕ :=
+  #((G.cliqueFinset 4).filter (v ∈ ·))
+
+/-- `dd(K₄(v))`: the number of distinct values of `K₄(v)` over the vertices of `G`. -/
+def k4DistinctCount (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=
+  #(univ.image (k4Count G))
 
 /-- **WOWII Conjecture 446**, as stated: for a connected graph on `n > 3` vertices,
 `α₂(G) ≤ pN(A) + |V ∖ S|`. -/
@@ -125,5 +134,14 @@ theorem conjecture449_general (G : SimpleGraph V) [DecidableRel G.Adj] :
     simp [degreeAtLeastThree]
   rw [hH]
   exact SimpleGraph.conjecture449 G
+
+/-- **WOWII Conjecture 444 is false.** The claimed bound
+`α₂(G) ≤ n − ⌊dd(K₄(v))/2⌋` for connected graphs on `n > 3` vertices fails (on an 11-vertex
+graph). -/
+theorem conjecture444_false :
+    ¬ ∀ (W : Type) [Fintype W] [DecidableEq W] (H : SimpleGraph W) [DecidableRel H.Adj],
+      H.Connected → 3 < Fintype.card W →
+        (twoIndepNum H : ℤ) ≤ (Fintype.card W : ℤ) - (k4DistinctCount H / 2 : ℕ) := by
+  exact SimpleGraph.conjecture444_false
 
 end WOWII
