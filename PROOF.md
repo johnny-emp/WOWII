@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161, 162 and 179
+# Written on the Wall II: Conjectures 161, 162, 178 and 179
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
-google-deepmind/formal-conjectures. All three proofs are short. These conjectures look open
+google-deepmind/formal-conjectures. All four proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -38,10 +38,22 @@ so the right side is `|S|`, where `S` is the set of simplicial vertices.
 - `I ∪ {v} ∪ J` is bipartite with parts `I` and `{v} ∪ J`, so `b ≥ λ(v) + 1 + |J|`.
 - `{v} ∪ J` dominates `G`, because `J` is maximal independent in `R`. So `γ ≤ 1 + |J|`.
 
+## #178: `L_s(G) + b(G) ≥ max_v λ(v) + max_e |N(e)|` for connected G, n ≥ 2
+Here `N(uw)` is every vertex adjacent to `u` or `w`, so it includes `u` and `w`. If the page
+means the open neighbourhood, that set is smaller and the result still holds.
+- Lemma: in a tree, `deg u + deg w ≤ #leaves + 2`, by the degree-sum argument.
+- Extend the double star of `uw` to a spanning tree. Then `deg_T u + deg_T w ≥ |N(uw)|`,
+  so `L_s ≥ |N(e)| - 2`.
+- Take `v` with `λ(v)` maximum and `I ⊆ N(v)` independent. If some `z ∉ N[v]` exists,
+  `I ∪ {v, z}` is bipartite, so `b ≥ λ + 2`.
+- Otherwise `v` is adjacent to everything. Then `b ≥ λ + 1` and
+  `L_s ≥ Δ = n - 1 ≥ |N(e)| - 1`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
 - `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
+- `SimpleGraph.conjecture178` is in `WOWII161/Conj178.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
 - `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. There is no
