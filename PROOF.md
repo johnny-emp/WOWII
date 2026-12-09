@@ -84,6 +84,13 @@ This holds for every graph.
   and there are at most `2|W|` `X`–`W` edges.
 - So `|X| ≤ |W| + ⌊e/2⌋`, and `|D| ≤ |V∖H₃| + ⌊e/2⌋ = |V∖H₃| + ⌈(e−1)/2⌉`.
 
+## #256 is false: `γ_t(G) ≥ 2|N(A)| / max_e |N(e)|` fails
+Counterexample on 15 vertices. Start from a path `h₁ – c – h₂`. Give each `hᵢ` six more
+neighbours, joined in three pairs.
+- `δ = 2`, so `N(A)` is everything except `c`, and `|N(A)| = 14`.
+- `max |N(e)| = |N(h₁c)| = 9`.
+- `{h₁, c, h₂}` totally dominates, so `γ_t ≤ 3 < 28/9`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
@@ -92,6 +99,8 @@ This holds for every graph.
 - `SimpleGraph.conjecture423` is in `WOWII161/Conj423.lean`.
 - `SimpleGraph.conjecture446` is in `WOWII161/Conj446.lean`.
 - `SimpleGraph.conjecture449` is in `WOWII161/Conj449.lean`.
+- `SimpleGraph.conjecture256_false` is in `WOWII161/Conj256.lean`. The facts about the
+  explicit graph are checked by `decide`, not by `native_decide`.
 - `SimpleGraph.conjecture426` is in `WOWII161/Conj426.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
@@ -100,3 +109,10 @@ This holds for every graph.
 
 Both statements were also checked by brute force on all connected graphs with at most
 7 vertices.
+
+## Scope notes
+- #161 and #162 assume `n ≥ 2`. The page only says "connected". For #161 the one-vertex
+  case is trivial (0 ≥ 0) but is not formalized. For #162 with one vertex `δ = 0` and
+  `1/δ` is undefined.
+- #423 and #446 are proved for `n ≥ 2`; the page assumes `n > 3`.
+- #426 and #449 are proved for every finite graph. #426 also holds for every vertex set `M`.
