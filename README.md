@@ -1,24 +1,38 @@
 # Written on the Wall II: Lean 4 proofs
 
 This repo has machine-checked proofs of eight conjectures from Ermelinda DeLaViña's
-*Written on the Wall II* (WOWII). It also has a counterexample to a ninth. The WOWII page
-(last updated 7/23/2026) lists all nine as open, and none of them is in
-google-deepmind/formal-conjectures.
+*Written on the Wall II* (WOWII). It also has a counterexample to a ninth.
+
+Sources:
+- Current list: <https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>
+  (last updated December 2, 2026). The data behind it is in `files/conjectures.json` and
+  `files/comments.json`.
+- Older list, used when this work started:
+  <https://web.archive.org/web/20260726061534/http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html>
+  (page dated 7/23/2026). The original `cms.uhd.edu` host no longer responds.
+
+None of these conjectures is in google-deepmind/formal-conjectures. The current list
+credits other people for several of them, shown in the last column below. Those credits
+are for paper or Lean proofs found independently of this repository. Other people's Lean
+formalizations of three of these are already in the Palomar registry:
+- #162: PALOMAR-2026-11-30-000023
+- #426: PALOMAR-2026-12-03-000004
+- #256: PALOMAR-2026-11-27-000011, the minimal counterexamples
 
 Every theorem uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 There is no `sorry` and no `native_decide`. Paper proofs are in [PROOF.md](PROOF.md).
 
-| # | Conjecture (as on the WOWII page) | Lean theorem | Status |
-|---|---|---|---|
-| 161 | Connected `G`: `L_s(G) ≥ max_v λ(v)` of the complement `Ḡ` | `SimpleGraph.conjecture161` | Proved |
-| 162 | Connected `G`: `L_s(G) ≥ (frequency of min λ(v)) · ⌊1/δ(G)⌋` | `SimpleGraph.conjecture162` | Proved (n ≥ 2) |
-| 178 | Connected, n ≥ 2: `L_s + b ≥ max λ(v) + max{|N(e)| : e ∈ E}` | `SimpleGraph.conjecture178` | Proved |
-| 179 | Connected, n ≥ 2: `L_s + b ≥ Δ + γ + max λ(v)` | `SimpleGraph.conjecture179` | Proved |
-| 256 | Connected `G`: `γ_t ≥ 2|N(A)| / max{|N(e)| : e ∈ E}`, where A is the set of min-degree vertices | `SimpleGraph.conjecture256_false` | **Disproved** (15-vertex counterexample) |
-| 423 | Connected, n > 3: `i(G) ≤ |E(G[M])| + α(G[N[A]]) · α(G[V−A])` | `SimpleGraph.conjecture423` | Proved (n ≥ 2) |
-| 426 | Connected, n > 3: `i(G) ≤ n − γ(G[N(M)])` | `SimpleGraph.conjecture426` | Proved (every graph, any `M`) |
-| 446 | Connected, n > 3: `α₂(G) ≤ pN(A) + |V∖S|` | `SimpleGraph.conjecture446` | Proved (n ≥ 2) |
-| 449 | Connected, n > 3: `α₂(G) ≤ |V∖H₃| + ⌈(|E(G[H₃])|−1)/2⌉` | `SimpleGraph.conjecture449` | Proved (every graph) |
+| # | Conjecture (as on the WOWII page) | Lean theorem | Status here | Status on the current WOWII list |
+|---|---|---|---|---|
+| 161 | Connected `G`: `L_s(G) ≥ max_v λ(v)` of the complement `Ḡ` | `SimpleGraph.conjecture161` | Proved | open, pending review (another proof submitted Nov 2026) |
+| 162 | Connected `G`: `L_s(G) ≥ (frequency of min λ(v)) · ⌊1/δ(G)⌋` | `SimpleGraph.conjecture162` | Proved (n ≥ 2) | open, pending review (another proof submitted Nov 2026) |
+| 178 | Connected, n ≥ 2: `L_s + b ≥ max λ(v) + max{|N(e)| : e ∈ E}` | `SimpleGraph.conjecture178` | Proved | proven (credited to others) |
+| 179 | Connected, n ≥ 2: `L_s + b ≥ Δ + γ + max λ(v)` | `SimpleGraph.conjecture179` | Proved | proven (credited to others) |
+| 256 | Connected `G`: `γ_t ≥ 2|N(A)| / max{|N(e)| : e ∈ E}`, where A is the set of min-degree vertices | `SimpleGraph.conjecture256_false` | **Disproved** (15-vertex counterexample) | counterexample (credited to others; 14-vertex minimum) |
+| 423 | Connected, n > 3: `i(G) ≤ |E(G[M])| + α(G[N[A]]) · α(G[V−A])` | `SimpleGraph.conjecture423` | Proved (n ≥ 2) | proven (credited to others) |
+| 426 | Connected, n > 3: `i(G) ≤ n − γ(G[N(M)])` | `SimpleGraph.conjecture426` | Proved (every graph, any `M`) | open, pending review (another proof submitted Nov 2026) |
+| 446 | Connected, n > 3: `α₂(G) ≤ pN(A) + |V∖S|` | `SimpleGraph.conjecture446` | Proved (n ≥ 2) | open |
+| 449 | Connected, n > 3: `α₂(G) ≤ |V∖H₃| + ⌈(|E(G[H₃])|−1)/2⌉` | `SimpleGraph.conjecture449` | Proved (every graph) | open |
 
 Notation follows the WOWII glossary:
 - `L_s`: the maximum number of leaves in a spanning tree.
