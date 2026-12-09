@@ -1,0 +1,42 @@
+# Written on the Wall II: Conjectures 161 and 162
+
+Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
+(archived copy dated 2026-07-26, page "last update 7/23/26"). Neither is in
+google-deepmind/formal-conjectures. Both proofs are short. These conjectures look open
+because nobody wrote them up, not because they are hard.
+
+Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
+independence number of the subgraph induced by `N(v)`. `δ` is the minimum degree.
+`L_s` is defined word for word as in formal-conjectures (`SimpleGraph.Ls`).
+
+## Lemma (leaves ≥ degree)
+In a finite tree with at least two vertices, every vertex `u` satisfies `#leaves ≥ deg u`.
+Proof: `Σ deg = 2(n-1)`. Every vertex other than `u` contributes at least `2 - [leaf]`.
+
+## #161: `L_s(G) ≥ max_v λ_{Ḡ}(v)` for connected G
+`λ_{Ḡ}(v)` is the size `k` of the largest clique `K` of `G` that avoids `N[v]`. If `k ≥ 1`,
+then `v ∉ K`, so connectivity gives an edge `u w` with `u ∈ K` and `w ∉ K`. So `deg u ≥ k`.
+Extend the star at `u` to a spanning tree `T`. Then `deg_T u = deg_G u ≥ k`, and the
+lemma gives `L_s ≥ k`.
+
+## #162: `L_s(G) ≥ #{v : λ(v) = min λ} · ⌊1/δ⌋` for connected G
+If `δ ≥ 2` the right side is 0. If `δ = 1`, then `λ ≥ 1` everywhere and `λ = 1` at a leaf,
+so the right side is `|S|`, where `S` is the set of simplicial vertices.
+- For `n = 2`, `G = K₂`, and both sides equal 2.
+- For `n ≥ 3`, every `s ∈ S` has a neighbour `f(s) ∉ S`. Otherwise `N[s]` would be all
+  of `V` and `G` would be complete, which contradicts `δ = 1`.
+- Let `G'` keep the edges between non-simplicial vertices, plus the edges `s f(s)`.
+- Map `r(z) = f(z)` for `z ∈ S`, and `r(z) = z` otherwise. Every edge `ab` of `G` gives
+  `r(a) = r(b)` or `r(a) r(b) ∈ E(G')`, because neighbours of a simplicial vertex are
+  adjacent. So `G'` is connected.
+- In any spanning tree of `G'`, every `s ∈ S` has degree 1. So `|S| ≤ L_s(G)`.
+
+## Lean
+`lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
+- `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
+- `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
+- `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. There is no
+  `sorry` and no `native_decide`.
+
+Both statements were also checked by brute force on all connected graphs with at most
+7 vertices.
