@@ -1,7 +1,7 @@
 # Written on the Wall II: Lean 4 proofs
 
 This repo has machine-checked proofs of nine conjectures from Ermelinda DeLaViña's
-*Written on the Wall II* (WOWII). It also has a counterexample to a ninth.
+*Written on the Wall II* (WOWII). It also has a counterexample to a tenth.
 
 Sources:
 - Current list: <https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>
