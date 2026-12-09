@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161, 162, 178 and 179
+# Written on the Wall II: Conjectures 161, 162, 178, 179 and 426
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
-google-deepmind/formal-conjectures. All four proofs are short. These conjectures look open
+google-deepmind/formal-conjectures. All five proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -49,11 +49,21 @@ means the open neighbourhood, that set is smaller and the result still holds.
 - Otherwise `v` is adjacent to everything. Then `b ≥ λ + 1` and
   `L_s ≥ Δ = n - 1 ≥ |N(e)| - 1`.
 
+## #426: `i(G) ≤ n - γ(G[N(M)])`, where M is the set of maximum-degree vertices
+This holds for every graph and every vertex set `M`.
+- Let `J` be a maximal independent subset of `M`, and extend it to a maximal independent
+  set `I`. Then `i ≤ |I|`.
+- `N(M) ∖ I` dominates `G[N(M)]`. Take `u ∈ N(M) ∩ I` and its neighbour `m ∈ M`. Then
+  `m ∉ I ⊇ J`, so `m` is adjacent to some vertex of `J ⊆ M`. That puts `m` in
+  `N(M) ∖ I`, and `m` dominates `u`.
+- So `γ(G[N(M)]) ≤ n - |I| ≤ n - i`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
 - `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
 - `SimpleGraph.conjecture178` is in `WOWII161/Conj178.lean`.
+- `SimpleGraph.conjecture426` is in `WOWII161/Conj426.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
 - `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. There is no
