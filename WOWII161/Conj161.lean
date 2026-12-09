@@ -1,4 +1,8 @@
-import WOWII161.Basic
+module
+
+public import WOWII161.Basic
+
+@[expose] public section
 
 /-!
 # Written on the Wall II, Conjecture 161

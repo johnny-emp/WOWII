@@ -1,5 +1,9 @@
-import WOWII161.Conj423
-import WOWII161.Conj178
+module
+
+public import WOWII161.Conj423
+public import WOWII161.Conj178
+
+@[expose] public section
 
 /-!
 # Written on the Wall II, Conjecture 256 is false

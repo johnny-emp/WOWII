@@ -1,4 +1,8 @@
-import WOWII161.Conj446
+module
+
+public import WOWII161.Conj446
+
+@[expose] public section
 
 /-!
 # Written on the Wall II, Conjecture 449

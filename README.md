@@ -49,6 +49,25 @@ The definitions of `L_s`, `b` and `γ` are copied from formal-conjectures; the r
 the glossary. Where a theorem says "every graph" or a smaller `n`, it drops a hypothesis
 from the page, so it proves more than the page asks for.
 
+
+## Palomar packaging (#446 and #449)
+
+The repository follows the layout of the [Palomar registry](https://palomar-registry.org/)
+for the two results that are still open on the current WOWII list:
+- [Challenge.lean](Challenge.lean) states Conjectures 446 and 449 as listed (connected,
+  n > 3), and in the stronger forms proved here. It imports only Mathlib and defines every
+  invariant it uses.
+- [Solution.lean](Solution.lean) repeats those definitions word for word and proves the
+  four theorems from the development in `WOWII161/`.
+- [comparator.json](comparator.json) names the compared theorems. Only `propext`,
+  `Quot.sound` and `Classical.choice` are permitted.
+- [formalization.yaml](formalization.yaml) records sources, authorship, AI use and scope.
+- CI runs `lake build` and `lake comparator` on Linux (the comparator sandbox needs
+  `bwrap`, so `scripts/verify-comparator.sh` does not run on macOS).
+
+Nothing has been submitted to Palomar. Submissions go through
+<https://submit.palomar-registry.org/> and need a public repository.
+
 ## Build
 
 ```

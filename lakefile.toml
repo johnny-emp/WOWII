@@ -1,5 +1,5 @@
 name = "WOWII161"
-defaultTargets = ["WOWII161"]
+defaultTargets = ["WOWII161", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -7,3 +7,11 @@ scope = "leanprover-community"
 
 [[lean_lib]]
 name = "WOWII161"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

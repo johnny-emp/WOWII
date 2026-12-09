@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjectures 446 and 449: upper bounds on the 2-independence number"
+  description: >-
+    Lean 4 / Mathlib proofs of Conjectures 446 and 449 of DeLaViña's "Written on
+    the Wall II" (conjectures of Graffiti.pc), both listed as open since January
+    2012. Here α₂(G) is the 2-independence number: the largest vertex set whose
+    induced subgraph has maximum degree at most 1. Conjecture 446 says that a
+    connected graph on n > 3 vertices satisfies α₂(G) ≤ pN(A) + |V ∖ S|, where A
+    is the set of minimum-degree vertices, pN(A) counts the vertices with exactly
+    one neighbour in A, and S is the set of support vertices. It is proved for
+    every connected graph on at least two vertices. Without leaves, S is empty
+    and the bound is α₂ ≤ n. With leaves, A is the set of leaves, and a support
+    vertex with exactly one leaf neighbour is counted by pN(A). For a 2-independent
+    set D, every support s with at least two leaf neighbours has a vertex of
+    {s} ∪ leaves(s) outside D. These sets are disjoint, so there are at most
+    n − |D| such supports. Conjecture 449 says
+    that α₂(G) ≤ |V ∖ H₃| + ⌈(|E(G[H₃])| − 1)/2⌉, where H₃ is the set of vertices
+    of degree at least 3. It is proved for every finite simple graph. Each vertex
+    of D ∩ H₃ has at least two neighbours outside D. Counting those edges, and
+    using that vertices of degree at most 2 outside D absorb at most two such
+    edges each, gives 2|D ∩ H₃| ≤ |E(G[H₃])| + 2|(V ∖ H₃) ∖ D|.
+  authors: ["johnny-emp"]
+  responsible_maintainers: ["johnny-emp"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proofs of Written on the Wall II Conjectures 446 and 449"
+    authors: ["johnny-emp"]
+    contributors:
+      - name: "Claude (Anthropic)"
+        role: "AI system that found the proofs, wrote the Lean formalization and packaged the repository"
+    id: "https://github.com/johnny-emp/WOWII"
+    type: "original-proof"
+    location: "PROOF.md (written arguments); WOWII161/Conj446.lean and WOWII161/Conj449.lean (Lean proofs)"
+    relationship: "other"
+    note: >-
+      This repository is the first presentation of these proofs. On 9 December
+      2026 the current WOWII list (updated 2 December 2026) marked both
+      conjectures open with no submission recorded, and searches of the Palomar
+      registry found no entry for either.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjectures 446 and 449"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjectures"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    type: "web discussion"
+    location: "https://web.archive.org/web/20260726061534/http://cms.uhd.edu/faculty/delavinae/research/wowII/all.html"
+    relationship: "background"
+    note: "Original statements of the conjectures and the glossary of the invariants used."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07"]
+
+status:
+  scope: >-
+    Both conjectures in full. Conjecture 446 is also proved for connected graphs
+    on two or three vertices, and Conjecture 449 for every finite simple graph,
+    connected or not, of any order. The repository has proofs of other WOWII
+    statements (#161, #162, #178, #179, #423, #426 and a counterexample to #256),
+    but those are not part of this submission.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "WOWII.conjecture446"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "WOWII.conjecture449"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Brute-force screening of the open WOWII conjectures with Python and
+        NetworkX: all graphs of the graph atlas up to 7 vertices and random
+        graphs. Then paper proofs, and Lean proofs on Lean v4.37.0-rc2 with a
+        pinned Mathlib, checked with lake build and #print axioms.
+      cost:
+        wall_time: "a few hours of agent time"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Asked to find open conjectures and prove them in Lean using the standard axioms only."
+  spend_usd: "subscription-based"
+  notes: >-
+    The proofs and the Lean code were written by the AI agent. A human chose the
+    project and reviewed the results. No human wrote proof code.
+
+fidelity:
+  divergences: >-
+    None in the statements. Each definition in Challenge.lean is a direct
+    transcription of the WOWII glossary entry: 2-independence (every vertex of D
+    has at most one neighbour in D), minimum-degree vertices, pN, support
+    vertices (adjacent to a vertex of degree 1), H₃, and the number of edges of an
+    induced subgraph. The condition "n > 3" is the hypothesis 3 < Fintype.card V.
+    The ceiling is taken in ℚ and the inequality is stated in ℤ.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    lake build succeeds with no sorry, and the four compared theorems depend only
+    on propext, Classical.choice and Quot.sound. The statements were checked by
+    hand against the WOWII page and its glossary. The written arguments in
+    PROOF.md have not been peer reviewed.
+
+alignment:
+  namespace: "WOWII"
+  statements:
+    - source: "WOWII Conjecture 446"
+      lean: "WOWII.conjecture446"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "As stated: connected, n > 3."
+    - source: "WOWII Conjecture 446 (strengthened)"
+      lean: "WOWII.conjecture446_of_two_le"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "Connected, n ≥ 2."
+    - source: "WOWII Conjecture 449"
+      lean: "WOWII.conjecture449"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "As stated: connected, n > 3."
+    - source: "WOWII Conjecture 449 (strengthened)"
+      lean: "WOWII.conjecture449_general"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "Every finite simple graph."
+
+acknowledgements: >-
+  Mathlib. The definition of Ls used elsewhere in this repository is copied from
+  google-deepmind/formal-conjectures (Apache-2.0). Repository layout, scripts and
+  CI follow PalomarRegistry/PalomarTemplate (Apache-2.0).
