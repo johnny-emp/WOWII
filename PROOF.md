@@ -111,8 +111,7 @@ Both statements were also checked by brute force on all connected graphs with at
 7 vertices.
 
 ## Scope notes
-- #161 and #162 assume `n ≥ 2`. The page only says "connected". For #161 the one-vertex
-  case is trivial (0 ≥ 0) but is not formalized. For #162 with one vertex `δ = 0` and
-  `1/δ` is undefined.
+- #161 is proved for every connected graph, including the one-vertex graph.
+- #162 assumes `n ≥ 2`. On one vertex `δ = 0`, so `1/δ` is undefined.
 - #423 and #446 are proved for `n ≥ 2`; the page assumes `n > 3`.
 - #426 and #449 are proved for every finite graph. #426 also holds for every vertex set `M`.

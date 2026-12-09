@@ -99,7 +99,7 @@ theorem exists_isTree_degree_eq (G : SimpleGraph α) [DecidableRel G.Adj] (h : G
     _ ≤ T.degree u := degree_le_of_le hHT
 
 /-- **WOWII Conjecture 161.** For a connected graph `G`, `L_s(G) ≥ max_v λ_{Gᶜ}(v)`. -/
-theorem conjecture161 [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
+theorem conjecture161_of_nontrivial [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
     (h : G.Connected) :
     (((univ.image (indepNeighborsCard Gᶜ)).max' (by simp) : ℕ) : ℝ) ≤ Ls G := by
   classical
@@ -113,5 +113,35 @@ theorem conjecture161 [Nontrivial α] (G : SimpleGraph α) [DecidableRel G.Adj]
   calc ((indepNeighborsCard Gᶜ v : ℕ) : ℝ) ≤ (leafCount T : ℝ) :=
         Nat.cast_le.mpr (hu.trans (hdeg.trans this))
     _ ≤ Ls G := leafCount_le_Ls G T hTG hT
+
+omit [DecidableEq α] in
+theorem Ls_nonneg' (G : SimpleGraph α) [DecidableRel G.Adj] : 0 ≤ Ls G := by
+  unfold Ls
+  apply Real.sSup_nonneg
+  rintro x ⟨T, -, rfl⟩
+  positivity
+
+/-- **WOWII Conjecture 161**, for every connected graph, including the one-vertex graph. -/
+theorem conjecture161 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :
+    (((univ.image (indepNeighborsCard Gᶜ)).max'
+        (by haveI := h.nonempty; simp) : ℕ) : ℝ) ≤ Ls G := by
+  rcases subsingleton_or_nontrivial α with hs | hs
+  · -- one vertex: every `λ` is `0`
+    have hzero : ∀ v, indepNeighborsCard Gᶜ v = 0 := by
+      intro v
+      unfold indepNeighborsCard
+      haveI : IsEmpty ↥(Gᶜ.neighborSet v) :=
+        ⟨fun w => (Gᶜ.ne_of_adj w.2) (Subsingleton.elim _ _)⟩
+      obtain ⟨s, hs⟩ := (Gᶜ.induce (Gᶜ.neighborSet v)).exists_isNIndepSet_indepNum
+      rw [← hs.card_eq, Finset.eq_empty_of_isEmpty s, Finset.card_empty]
+    have : (univ.image (indepNeighborsCard Gᶜ)).max' (by haveI := h.nonempty; simp) = 0 := by
+      apply le_antisymm _ (Nat.zero_le _)
+      apply Finset.max'_le
+      intro y hy
+      obtain ⟨v, -, rfl⟩ := mem_image.mp hy
+      rw [hzero v]
+    rw [this, Nat.cast_zero]
+    exact Ls_nonneg' G
+  · exact conjecture161_of_nontrivial G h
 
 end SimpleGraph
