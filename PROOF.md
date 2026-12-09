@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426 and 446
+# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426, 446 and 449
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
-google-deepmind/formal-conjectures. All seven proofs are short. These conjectures look open
+google-deepmind/formal-conjectures. All eight proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -77,6 +77,13 @@ supports, and `pN(X)` the number of vertices with exactly one neighbour in `X`.
   `{s} ∪ leaves(s)` lies outside `D`. These sets are disjoint, so
   `|D| ≤ n − |S₂| ≤ n − |S| + pN(A)`.
 
+## #449: `α₂(G) ≤ |V∖H₃| + ⌈(e(H₃)−1)/2⌉`, where `H₃` is the set of vertices of degree ≥ 3
+This holds for every graph.
+- Let `D` be 2-independent, `X = D∩H₃`, `Y = H₃∖D` and `W = (V∖H₃)∖D`.
+- Each `x ∈ X` has at least 2 neighbours in `Y ∪ W`. The `X`–`Y` edges lie in `G[H₃]`,
+  and there are at most `2|W|` `X`–`W` edges.
+- So `|X| ≤ |W| + ⌊e/2⌋`, and `|D| ≤ |V∖H₃| + ⌊e/2⌋ = |V∖H₃| + ⌈(e−1)/2⌉`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
@@ -84,6 +91,7 @@ supports, and `pN(X)` the number of vertices with exactly one neighbour in `X`.
 - `SimpleGraph.conjecture178` is in `WOWII161/Conj178.lean`.
 - `SimpleGraph.conjecture423` is in `WOWII161/Conj423.lean`.
 - `SimpleGraph.conjecture446` is in `WOWII161/Conj446.lean`.
+- `SimpleGraph.conjecture449` is in `WOWII161/Conj449.lean`.
 - `SimpleGraph.conjecture426` is in `WOWII161/Conj426.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
