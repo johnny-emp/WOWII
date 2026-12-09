@@ -1,8 +1,8 @@
-# Written on the Wall II: Conjectures 161, 162, 178, 179, 423 and 426
+# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426 and 446
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
-google-deepmind/formal-conjectures. All six proofs are short. These conjectures look open
+google-deepmind/formal-conjectures. All seven proofs are short. These conjectures look open
 because nobody wrote them up, not because they are hard.
 
 Notation: `L_s(G)` is the maximum number of leaves of a spanning tree. `λ(v)` is the
@@ -67,12 +67,23 @@ Write `a = α(G[N[A]])` and `b = α(G[V−A])`.
   - If `a = 1`, `N[A]` is a clique, so `I ⊆ V−A` and `|I| ≤ b`.
   - If `b = 1`, `V−A` is a clique, so `I ⊆ N[A]` and `|I| ≤ a`.
 
+## #446: `α₂(G) ≤ pN(A) + |V ∖ S|` for connected G
+Here `α₂` is the 2-independence number, `A` the set of minimum-degree vertices, `S` the
+supports, and `pN(X)` the number of vertices with exactly one neighbour in `X`.
+- If `S = ∅`, then `α₂ ≤ n`.
+- Otherwise `δ = 1` and `A` is the set of leaves. Supports with exactly one leaf are
+  counted by `pN(A)`.
+- For a support `s` with at least two leaves and a 2-independent `D`, some vertex of
+  `{s} ∪ leaves(s)` lies outside `D`. These sets are disjoint, so
+  `|D| ≤ n − |S₂| ≤ n − |S| + pN(A)`.
+
 ## Lean
 `lake build` (Lean v4.37.0-rc2, Mathlib pin as in A076141).
 - `SimpleGraph.conjecture161` is in `WOWII161/Conj161.lean`.
 - `SimpleGraph.conjecture162` is in `WOWII161/Conj162.lean`.
 - `SimpleGraph.conjecture178` is in `WOWII161/Conj178.lean`.
 - `SimpleGraph.conjecture423` is in `WOWII161/Conj423.lean`.
+- `SimpleGraph.conjecture446` is in `WOWII161/Conj446.lean`.
 - `SimpleGraph.conjecture426` is in `WOWII161/Conj426.lean`.
 - `SimpleGraph.conjecture179` is in `WOWII161/Conj179.lean`. Its `b` and `dominationNumber`
   are copied from formal-conjectures.
