@@ -5,12 +5,12 @@ public import WOWII161
 @[expose] public section
 
 /-!
-# Proofs of WOWII Conjectures 446 and 449
+# Proofs of WOWII Conjectures 446, 448a and 449
 
 The definitions below are copied word for word from `Challenge.lean`. Each one unfolds to
 the matching definition in the `WOWII161` development (`supportVerts` after a short
-`ext`), and the theorems are then the results `SimpleGraph.conjecture446` and
-`SimpleGraph.conjecture449` proved there.
+`ext`), and the theorems are then the results `SimpleGraph.conjecture446`,
+`SimpleGraph.conjecture448a` and `SimpleGraph.conjecture449` proved there.
 -/
 
 namespace WOWII
@@ -49,6 +49,22 @@ def degreeAtLeastThree (G : SimpleGraph V) [DecidableRel G.Adj] : Finset V :=
 def inducedEdgeCard (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=
   #(G.edgeFinset.filter fun e => ∀ v ∈ e, v ∈ S)
 
+/-- `H_{n/2}`: the set of vertices of degree greater than `n/2`. -/
+def highDegreeVerts (G : SimpleGraph V) [DecidableRel G.Adj] : Finset V :=
+  univ.filter fun v => (Fintype.card V : ℚ) / 2 < G.degree v
+
+/-- A family of paths covering all vertices without overlaps (copied from
+google-deepmind/formal-conjectures, `FormalConjecturesForMathlib`). -/
+def IsPathCover (G : SimpleGraph V) (P : Finset (Finset V)) : Prop :=
+  (∀ s1 ∈ P, ∀ s2 ∈ P, s1 ≠ s2 → Disjoint s1 s2) ∧
+  (Finset.univ ⊆ P.biUnion id) ∧
+  (∀ s ∈ P, ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ s = p.support.toFinset)
+
+/-- The *path covering number* `p(G)`: the minimum number of vertex-disjoint paths needed
+to cover the vertices (copied from google-deepmind/formal-conjectures). -/
+noncomputable def pathCoverNumber (G : SimpleGraph V) : ℕ :=
+  sInf { k | ∃ P : Finset (Finset V), P.card = k ∧ IsPathCover G P }
+
 /-- **WOWII Conjecture 446**, as stated: for a connected graph on `n > 3` vertices,
 `α₂(G) ≤ pN(A) + |V ∖ S|`. -/
 theorem conjecture446 (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected)
@@ -71,6 +87,21 @@ theorem conjecture446_of_two_le (G : SimpleGraph V) [DecidableRel G.Adj]
     simp [supportVerts, SimpleGraph.supportVerts, SimpleGraph.leafNbrs, Finset.Nonempty]
   rw [hS]
   exact SimpleGraph.conjecture446 G hconn
+
+/-- Conjecture 448a for every finite simple graph, with no connectivity or size
+hypothesis. -/
+theorem conjecture448a_general (G : SimpleGraph V) [DecidableRel G.Adj] :
+    twoIndepNum G ≤ #(highDegreeVerts G) + inducedEdgeCard G (univ \ highDegreeVerts G) +
+      pathCoverNumber G := by
+  exact SimpleGraph.conjecture448a G
+
+/-- **WOWII Conjecture 448a**, as stated: for a connected graph on `n > 3` vertices,
+`α₂(G) ≤ |H_{n/2}| + |E(G[V − H_{n/2}])| + p(G)`. -/
+theorem conjecture448a (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected)
+    (hn : 3 < Fintype.card V) :
+    twoIndepNum G ≤ #(highDegreeVerts G) + inducedEdgeCard G (univ \ highDegreeVerts G) +
+      pathCoverNumber G := by
+  exact conjecture448a_general G
 
 /-- **WOWII Conjecture 449**, as stated: for a connected graph on `n > 3` vertices,
 `α₂(G) ≤ |V ∖ H₃| + ⌈(|E(G[H₃])| − 1)/2⌉`. -/

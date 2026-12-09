@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Written on the Wall II, Conjectures 446 and 449
+# Written on the Wall II, Conjectures 446, 448a and 449
 
 Two conjectures of Graffiti.pc from Ermelinda DeLaViña's list *Written on the Wall II*
 (<https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/>), both listed as
@@ -14,6 +14,9 @@ open since January 2012:
 * **Conjecture 446.** Let `G` be a connected graph on `n > 3` vertices. Then
   `α₂(G) ≤ pN(A) + |V ∖ S|`, where `A` is the set of minimum degree vertices and `S` is
   the set of support vertices.
+* **Conjecture 448a.** Let `G` be a connected graph on `n > 3` vertices. Then
+  `α₂(G) ≤ |H_{n/2}| + |E(G[V − H_{n/2}])| + p(G)`, where `H_{n/2}` is the set of vertices of
+  degree greater than `n/2` and `p(G)` is the path covering number.
 * **Conjecture 449.** Let `G` be a connected graph on `n > 3` vertices. Then
   `α₂(G) ≤ |V ∖ H₃| + ⌈(|E(G[H₃])| − 1)/2⌉`, where `H₃` is the set of vertices of degree
   at least 3.
@@ -23,7 +26,8 @@ maximum degree at most 1) and `pN(X)` is the number of vertices with exactly one
 in `X`. Graphs are finite and simple.
 
 Each conjecture is stated exactly as listed, and then in the stronger form that is proved:
-#446 for every connected graph on at least two vertices, and #449 for every finite graph.
+#446 for every connected graph on at least two vertices, and #448a and #449 for every finite
+graph.
 -/
 
 namespace WOWII
@@ -62,6 +66,22 @@ def degreeAtLeastThree (G : SimpleGraph V) [DecidableRel G.Adj] : Finset V :=
 def inducedEdgeCard (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset V) : ℕ :=
   #(G.edgeFinset.filter fun e => ∀ v ∈ e, v ∈ S)
 
+/-- `H_{n/2}`: the set of vertices of degree greater than `n/2`. -/
+def highDegreeVerts (G : SimpleGraph V) [DecidableRel G.Adj] : Finset V :=
+  univ.filter fun v => (Fintype.card V : ℚ) / 2 < G.degree v
+
+/-- A family of paths covering all vertices without overlaps (copied from
+google-deepmind/formal-conjectures, `FormalConjecturesForMathlib`). -/
+def IsPathCover (G : SimpleGraph V) (P : Finset (Finset V)) : Prop :=
+  (∀ s1 ∈ P, ∀ s2 ∈ P, s1 ≠ s2 → Disjoint s1 s2) ∧
+  (Finset.univ ⊆ P.biUnion id) ∧
+  (∀ s ∈ P, ∃ (u v : V) (p : G.Walk u v), p.IsPath ∧ s = p.support.toFinset)
+
+/-- The *path covering number* `p(G)`: the minimum number of vertex-disjoint paths needed
+to cover the vertices (copied from google-deepmind/formal-conjectures). -/
+noncomputable def pathCoverNumber (G : SimpleGraph V) : ℕ :=
+  sInf { k | ∃ P : Finset (Finset V), P.card = k ∧ IsPathCover G P }
+
 /-- **WOWII Conjecture 446**, as stated: for a connected graph on `n > 3` vertices,
 `α₂(G) ≤ pN(A) + |V ∖ S|`. -/
 theorem conjecture446 (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected)
@@ -73,6 +93,21 @@ theorem conjecture446 (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connec
 theorem conjecture446_of_two_le (G : SimpleGraph V) [DecidableRel G.Adj]
     (hconn : G.Connected) (hn : 2 ≤ Fintype.card V) :
     twoIndepNum G ≤ privNbrCount G (minDegreeVerts G) + #(univ \ supportVerts G) := by
+  sorry
+
+/-- **WOWII Conjecture 448a**, as stated: for a connected graph on `n > 3` vertices,
+`α₂(G) ≤ |H_{n/2}| + |E(G[V − H_{n/2}])| + p(G)`. -/
+theorem conjecture448a (G : SimpleGraph V) [DecidableRel G.Adj] (hconn : G.Connected)
+    (hn : 3 < Fintype.card V) :
+    twoIndepNum G ≤ #(highDegreeVerts G) + inducedEdgeCard G (univ \ highDegreeVerts G) +
+      pathCoverNumber G := by
+  sorry
+
+/-- Conjecture 448a for every finite simple graph, with no connectivity or size
+hypothesis. -/
+theorem conjecture448a_general (G : SimpleGraph V) [DecidableRel G.Adj] :
+    twoIndepNum G ≤ #(highDegreeVerts G) + inducedEdgeCard G (univ \ highDegreeVerts G) +
+      pathCoverNumber G := by
   sorry
 
 /-- **WOWII Conjecture 449**, as stated: for a connected graph on `n > 3` vertices,

@@ -4,10 +4,16 @@
   "theorem_names": [
     "WOWII.conjecture446",
     "WOWII.conjecture446_of_two_le",
+    "WOWII.conjecture448a",
+    "WOWII.conjecture448a_general",
     "WOWII.conjecture449",
     "WOWII.conjecture449_general"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
   "enable_nanoda": true
 }

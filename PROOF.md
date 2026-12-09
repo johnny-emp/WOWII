@@ -1,4 +1,4 @@
-# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426, 446 and 449
+# Written on the Wall II: Conjectures 161, 162, 178, 179, 423, 426, 446, 448a and 449
 
 Both are listed as open ("O", added Aug 8 2005) on DeLaVina's *Written on the Wall II* page
 (archived copy dated 2026-07-26, page "last update 7/23/26"). None of them is in
@@ -76,6 +76,25 @@ supports, and `pN(X)` the number of vertices with exactly one neighbour in `X`.
 - For a support `s` with at least two leaves and a 2-independent `D`, some vertex of
   `{s} ∪ leaves(s)` lies outside `D`. These sets are disjoint, so
   `|D| ≤ n − |S₂| ≤ n − |S| + pN(A)`.
+
+## #448a: `α₂(G) ≤ |H| + |E(G[V∖H])| + p(G)`, where `H` is the set of vertices of degree > n/2
+
+This holds for every finite graph. Write `p = p(G)`.
+
+*Counting lemma.* For every vertex set `X` with complement `Y`, `|X| ≤ |E(G[X])| + p + |Y|`.
+Take a path cover with `p` paths. Its paths have `n - p` edges in total, all distinct.
+- The path edges with both ends in `X` are distinct edges of `G[X]`.
+- Every other path edge has an end in `Y`. A vertex lies on at most two edges of its own
+  path, so there are at most `2|Y|` such edges.
+- So `n - p ≤ |E(G[X])| + 2|Y|`, and `n = |X| + |Y|` gives the lemma.
+
+*Proof.* Let `D` be 2-independent, `L = V ∖ H` and `e = |E(G[L])|`.
+- If `D ∩ H = ∅`, then `|D| ≤ |L| ≤ e + p + |H|` by the lemma with `X = L`.
+- Otherwise take `x ∈ D ∩ H`. Since `x` has at most one neighbour in `D`, at least
+  `deg x - 1` of its neighbours lie outside `D`, so `|D| ≤ n + 1 - deg x`. As `2 deg x > n`,
+  this gives `2|D| ≤ n + 1`.
+- The lemma with `X = L` gives `n = |H| + |L| ≤ 2|H| + e + p`.
+- Since `p ≥ 1`, `2|D| ≤ 2|H| + e + p + 1 ≤ 2(|H| + e + p)`.
 
 ## #449: `α₂(G) ≤ |V∖H₃| + ⌈(e(H₃)−1)/2⌉`, where `H₃` is the set of vertices of degree ≥ 3
 This holds for every graph.
