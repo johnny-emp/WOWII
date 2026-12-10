@@ -19,9 +19,6 @@ some of `0, 1, 2, 3`. The numbers of `K₄`s at vertices `0, …, 10` are
 `10, 9, 12, 13, 2, 1, 5, 1, 7, 4, 0`, which take 10 distinct values. So the bound is
 `11 - 5 = 6`. But `{4, …, 10}` induces three disjoint edges and an isolated vertex, so
 `α₂(G) ≥ 7`.
-
-Graffiti.pc checked every connected graph on at most 10 vertices, so this counterexample has
-the smallest possible order.
 -/
 
 namespace SimpleGraph

@@ -33,8 +33,7 @@ project:
     of the number of K₄ subgraphs at a vertex. It fails on an 11-vertex graph made
     of a K₄ with three adjacent pairs and one single vertex attached to parts of
     it: the K₄ counts take 10 distinct values, so the bound is 6, but the seven
-    vertices outside the K₄ form a 2-independent set. Graffiti.pc checked every
-    graph on at most 10 vertices, so the order is the smallest possible.
+    vertices outside the K₄ form a 2-independent set.
   authors: ["johnny-emp"]
   responsible_maintainers: ["johnny-emp"]
   license: "Apache-2.0"
@@ -50,10 +49,11 @@ sources:
     location: "PROOF.md (written arguments); WOWII161/Conj444.lean, WOWII161/Conj446.lean, WOWII161/Conj448a.lean and WOWII161/Conj449.lean (Lean proofs)"
     relationship: "other"
     note: >-
-      This repository is the first presentation of these proofs. On 9 December
-      2026 the current WOWII list (updated 2 December 2026) marked both
-      conjectures open with no submission recorded, and searches of the Palomar
-      registry found no entry for any of them.
+      On 9 December 2026 the current WOWII list (updated 2 December 2026) marked
+      all four conjectures open with no submission recorded, and a search of the
+      Palomar registry for each conjecture number found no entry. No broader
+      literature search was made, so whether these results appeared earlier
+      elsewhere is unknown.
   - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjectures 444, 446, 448a and 449"
     authors: ["Ermelinda DeLaViña"]
     contributors:

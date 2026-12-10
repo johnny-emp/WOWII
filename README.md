@@ -77,16 +77,17 @@ $7$ to $1, 3$. Attach the edge $8$–$9$, with $8$ joined to $0, 1, 2, 3$ and $9
 Join vertex $10$ to $0$ and $3$. The values of $K_4(v)$ for $v = 0, \dots, 10$ are
 $10, 9, 12, 13, 2, 1, 5, 1, 7, 4, 0$. These are 10 distinct values, so the bound is
 $11 - 5 = 6$. But $\{4, \dots, 10\}$ induces three disjoint edges and an isolated vertex, so
-$\alpha_2(G) \ge 7$. Graffiti.pc checked every connected graph on at most 10 vertices, so
-11 is the smallest possible order.
+$\alpha_2(G) \ge 7$. We do not claim that 11 vertices is the smallest possible order.
 
 ## Prior work and verification
 
 The conjectures and the glossary are from the WOWII list. The path cover definitions are
 copied from
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
-(Apache-2.0). No earlier proof or counterexample for these four conjectures was found on
-the WOWII list or in the Palomar registry as of December 9, 2026. Claude (Anthropic) found
+(Apache-2.0). On December 9, 2026 the WOWII list marked all four conjectures open with no
+submission recorded, and a search of the Palomar registry for each conjecture number found
+no entry. No broader literature search was made, so whether these results appeared earlier
+elsewhere is unknown. Claude (Anthropic) found
 the arguments and the counterexample and wrote the Lean formalization.
 
 ## Lean verification
