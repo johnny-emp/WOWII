@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 412d: critical independent sets and total domination"
+  description: >-
+    Lean 4 / Mathlib proof of Conjecture 412d of DeLaViña's "Written on the Wall
+    II" (conjectures of Graffiti.pc, announced June 2010): for a connected
+    bipartite graph G on n > 2 vertices, the union H of all maximum critical
+    independent sets has at least γ_t(G) vertices, γ_t being the total
+    domination number. Let X be a critical independent set of minimum size,
+    Y = N(X) and R the remaining vertices. Minimality of X gives Hall surplus one
+    from Y into X. Criticality of X gives Hall's condition inside R, so each
+    colour class of R matches into the other, and X together with either colour
+    class of R is a maximum critical independent set; hence |H| ≥ |X| + |R|. A
+    matching of Y into X and an alternating search give a forest on X whose edges
+    are indexed by Y; peeling its deepest leaves yields A ⊆ Y dominating X and
+    C ⊆ X dominating Y with |A| + |C| ≤ |X|. Then A ∪ C ∪ R is a total dominating
+    set with at most |X| + |R| vertices.
+  authors: ["johnny-emp"]
+  responsible_maintainers: ["johnny-emp"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Proof of Written on the Wall II Conjecture 412d"
+    authors: ["johnny-emp"]
+    contributors:
+      - name: "Claude (Anthropic)"
+        role: "AI system that found the proof and wrote the Lean formalization"
+    id: "https://github.com/johnny-emp/WOWII"
+    type: "original-proof"
+    location: "palomar-412d/PROOF.md (written argument); palomar-412d/WOWII412d (Lean proof)"
+    relationship: "other"
+    note: >-
+      On 12 December 2026 the WOWII list (updated 2 December 2026) showed
+      Conjecture 412d open with no submission recorded, and searches of the
+      Palomar registry, google-deepmind/formal-conjectures,
+      lefttosolve2/open-math-agents and GitHub found no proof. No broader
+      literature search was made.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc), Conjecture 412d"
+    authors: ["Ermelinda DeLaViña"]
+    contributors:
+      - name: "Graffiti.pc"
+        role: "computer program that generated the conjecture"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    type: "web discussion"
+    relationship: "background"
+    note: "Original statement and the glossary (definitions 46, 94 and 105)."
+    author_endorsement: "not-contacted"
+  - title: "Graffiti verification ledger (ai-village-agents), audit of the June 2010 block"
+    id: "https://gitlab.com/ai-village-agents/village/graffiti-verification"
+    type: "web discussion"
+    relationship: "background"
+    note: "Computational check of Conjecture 412d on all connected bipartite graphs of order at most 10; no proof."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C70"]
+
+status:
+  scope: "Conjecture 412d in full, as stated."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "WOWII.conjecture412d"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Brute-force screening of open WOWII conjectures on random small graphs
+        with Python, then a paper proof and a Lean proof on Lean v4.37.0-rc2 with
+        a pinned Mathlib, checked with lake build and #print axioms.
+      cost:
+        wall_time: "about an hour of agent time"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Asked to find an open conjecture and prove it in Lean using the standard axioms only."
+  spend_usd: "subscription-based"
+  notes: >-
+    The proof and the Lean code were written by the AI agent. A human chose the
+    project and reviewed the results. No human wrote proof code.
+
+fidelity:
+  divergences: >-
+    None in the statement. N(S) is the open neighbourhood (vertices adjacent to
+    some vertex of S); the critical difference |S| − |N(S)| is in ℤ; critical
+    independent sets are compared against every independent set (including the
+    empty set), as in definition 105; H is a set of vertices and |H| is its
+    ncard. Bipartite is G.Colorable 2, connected is G.Connected, and n > 2 is
+    2 < Fintype.card V. The total domination number follows formal-conjectures'
+    totalDominationNumber.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    lake build succeeds with no sorry, and the compared theorem depends only on
+    propext, Classical.choice and Quot.sound. The statement was checked by hand
+    against the WOWII page and glossary. The written argument has not been peer
+    reviewed.
+
+alignment:
+  namespace: "WOWII"
+  statements:
+    - source: "WOWII Conjecture 412d"
+      lean: "WOWII.conjecture412d"
+      module: "Challenge / Solution"
+      status: "proved"
+      note: "As stated: connected bipartite, n > 2."
+
+acknowledgements: >-
+  Mathlib. Repository layout and scripts follow PalomarRegistry/PalomarTemplate
+  (Apache-2.0).
